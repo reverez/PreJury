@@ -2,6 +2,8 @@
 
 This is the operational script for preflight, rehearsal, and the live judge demo. Commands assume the
 bootstrap virtualenv is active (`source .venv/bin/activate`); keep this file and the README in step.
+The consolidated evidence index and freeze-consistency proof live in
+[SUBMISSION_EVIDENCE.md](SUBMISSION_EVIDENCE.md).
 
 ## 1. Before the demo
 
@@ -41,7 +43,7 @@ HEAD — do not present a `-dirty` run as the frozen commit) and the evidence bu
 
 Do not begin the live presentation with a failing preflight.
 
-Validated implementation SHA: **`1429b6a47b0edd883807f74c631077405b2707b7`** (later commits are documentation-only).
+Validated implementation SHA: **`1429b6a47b0edd883807f74c631077405b2707b7`** (later commits are documentation and dashboard presentation only; the executable backend is unchanged).
 Measured results, in three categories that must never be merged or presented as one batch:
 - **Canonical reproducible rehearsal** (`--mock-models`, real Modal): 5 killed / 3 survived → 0.625,
   M01 VERIFIED, same-batch re-score 6 / 2 → 0.750, ~18–21 s.
@@ -147,6 +149,6 @@ If the demo commit changes after a successful rehearsal:
 2. rerun external preflight;
 3. rerun the end-to-end rehearsal;
 4. capture a new evidence bundle;
-5. update the frozen SHA in the final submission evidence.
+5. update the frozen SHA recorded in `SUBMISSION_EVIDENCE.md`.
 
 This prevents a last-minute cosmetic change from invalidating the rehearsed system.

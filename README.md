@@ -6,7 +6,7 @@
 
 **Your CI is green. PERJURY finds what your tests never proved.**
 
-[![deterministic-ci](https://github.com/reverez/Tech-Europe-2026-PERJURY/actions/workflows/ci.yml/badge.svg)](https://github.com/reverez/Tech-Europe-2026-PERJURY/actions/workflows/ci.yml)
+[![deterministic-ci](https://github.com/reverez/PreJury/actions/workflows/ci.yml/badge.svg)](https://github.com/reverez/PreJury/actions/workflows/ci.yml)
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![pytest](https://img.shields.io/badge/tests-pytest-0A9EDC?logo=pytest&logoColor=white)
 ![Hackathon](https://img.shields.io/badge/%7BTech%3A%20Europe%7D-Agentic%20AI%20Hack-111827)
@@ -108,7 +108,7 @@ PERJURY keeps deterministic rehearsal evidence separate from fully live model ru
 
 The validated executable backend is pinned at `1429b6a47b0edd883807f74c631077405b2707b7`. Changes after that validation point are documentation and dashboard presentation; the execution pipeline, API contract, scoring semantics, and verification rule are unchanged. Deterministic CI runs on every push and pull request.
 
-For full provenance, timings, run IDs, and rehearsal procedure, see [docs/DEMO_RUNBOOK.md](docs/DEMO_RUNBOOK.md).
+For full provenance, timings, run IDs, and rehearsal procedure, see [docs/DEMO_RUNBOOK.md](docs/DEMO_RUNBOOK.md). For the consolidated exit-gate record and freeze-consistency proof, see [docs/SUBMISSION_EVIDENCE.md](docs/SUBMISSION_EVIDENCE.md).
 
 ---
 
@@ -124,8 +124,8 @@ For full provenance, timings, run IDs, and rehearsal procedure, see [docs/DEMO_R
 ### Install
 
 ```bash
-git clone https://github.com/reverez/Tech-Europe-2026-PERJURY.git
-cd Tech-Europe-2026-PERJURY
+git clone https://github.com/reverez/PreJury.git
+cd PreJury
 
 bash scripts/bootstrap.sh
 source .venv/bin/activate
@@ -226,9 +226,11 @@ Mutation scores are computed only from valid **killed + survived** outcomes. Inv
 perjury/
 ├── orchestrator.py     # typed closed-loop state machine
 ├── contracts.py        # shared execution/model/API contracts
+├── workspace.py        # workspace spec, sanitized snapshot, baseline executor
 ├── agent.py            # Gemini / PydanticAI provider boundary
 ├── context.py          # bounded source + test context
 ├── planning.py         # mutation planning and validation
+├── canonical.py        # canonical refund demo mutation batch
 ├── mutation.py         # exact-anchor safe mutation application
 ├── modal_runner.py     # isolated Modal Sandbox execution
 ├── fanout.py           # bounded concurrent mutation execution
@@ -240,6 +242,7 @@ perjury/
 ├── verification.py     # deterministic verdict
 ├── rescore.py          # same-batch before / after comparison
 ├── evidence.py         # sanitized atomic evidence bundles
+├── preflight.py        # live-demo readiness checks by subsystem
 ├── runs.py / api.py    # run registry, FastAPI, SSE
 └── ui/                 # zero-build dashboard
 
@@ -279,6 +282,7 @@ A surviving mutation is evidence of a **potential test gap**, not a confirmed pr
 - [Test strategy](docs/TEST_STRATEGY.md)
 - [Risk register](docs/RISK_REGISTER.md)
 - [Demo runbook](docs/DEMO_RUNBOOK.md)
+- [Submission evidence](docs/SUBMISSION_EVIDENCE.md)
 - [Audit checklist](docs/AUDIT_CHECKLIST.md)
 - [API contract](docs/API_CONTRACT.md)
 - [UI contract](docs/UI_CONTRACT.md)
