@@ -7,11 +7,12 @@ This plan is the dependency map for the implementation issues. Parent epics desc
 
 ## Status
 
-All milestones (M0–M3) are delivered on `dev/integration`. The complete loop (baseline → Gemini mutation
+All milestones (M0–M3) are delivered and integrated: `dev/integration` is fully merged into `main`,
+the submission default branch. The complete loop (baseline → Gemini mutation
 planning → Modal fan-out → survivor analysis → generated test → two-world verification → same-batch
 re-score → evidence) runs through `perjury/orchestrator.py` and has been validated end to end against real
 Gemini and Modal. The validated implementation SHA is `1429b6a47b0edd883807f74c631077405b2707b7`; see the
-README evidence section for the separate live and canonical results. The sections below are the historical
+README evidence section and [SUBMISSION_EVIDENCE.md](SUBMISSION_EVIDENCE.md) for the separate live and canonical results. The sections below are the historical
 dependency map the work followed.
 
 ## M0 — Deterministic execution foundation
